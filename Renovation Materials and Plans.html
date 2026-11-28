@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verbouwing: materiaal, boodschappen en stappenplannen</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--ink:#1c2530;--mute:#5b6673;--line:#d8d4c9;--acc:#f2b705;--link:#0b4f9c;--have:#1f7a45;--buy:#b4400f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a21;--card:#1e252e;--ink:#eceff3;--mute:#a2acb8;--line:#33404f;--link:#7db4ff;--have:#5fcf8b;--buy:#ff9a6b}}
+:root[data-theme="dark"]{--bg:#151a21;--card:#1e252e;--ink:#eceff3;--mute:#a2acb8;--line:#33404f;--link:#7db4ff;--have:#5fcf8b;--buy:#ff9a6b}
+html{color-scheme:light dark;scroll-padding-top:60px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{max-width:860px;margin:auto;padding:24px 18px 10px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.1;margin:0}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+.tabs div{max-width:860px;margin:auto;display:flex;padding:0 10px}
+.tabs button{flex:1;font:inherit;font-weight:700;background:none;color:var(--ink);border:0;border-bottom:5px solid transparent;padding:12px 6px 8px;cursor:pointer}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.badge{background:var(--buy);color:#fff;border-radius:10px;font-size:.78rem;padding:0 7px;margin-left:4px}
+main{max-width:860px;margin:auto;padding:6px 18px 60px}
+section[hidden]{display:none}
+h2{font-size:1.2rem;margin:26px 0 8px;padding-left:10px;border-left:7px solid var(--acc)}
+.sum{color:var(--mute);margin:14px 0 0;font-size:.92rem}
+.tot{background:var(--card);border:1px solid var(--line);border-left:7px solid var(--acc);border-radius:6px;padding:12px 14px;margin-top:14px}
+.tot b{font-size:1.3rem}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+li.it{padding:11px 13px;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+li.it:last-child{border:0}
+.t{flex:1 1 230px;min-width:0}
+.q{font-weight:700}
+.pr{color:var(--mute);font-size:.86rem;margin-left:6px;white-space:nowrap}
+.n{display:block;color:var(--mute);font-size:.86rem}
+.ln{display:block;margin-top:3px;font-size:.86rem}
+.ln a{color:var(--link);font-weight:700;margin-right:12px}
+.seg{display:flex;gap:6px;flex:none}
+.seg button,.chip{font:inherit;font-size:.9rem;background:none;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed=true].h{background:var(--have);border-color:var(--have);color:#fff}
+.seg button[aria-pressed=true].b{background:var(--buy);border-color:var(--buy);color:#fff}
+li.it.h .t{opacity:.65}
+li.done .t{text-decoration:line-through;opacity:.55}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--link)}
+label.t{cursor:pointer}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:6px;padding:22px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.75;margin-left:4px}
+.meta{color:var(--mute);font-size:.92rem;margin:0 0 10px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;background:var(--card);border:1px solid var(--line);border-radius:6px}
+ol li{counter-increment:s;display:flex;gap:12px;padding:13px;border-bottom:1px solid var(--line)}
+ol li:last-child{border:0}
+ol li::before{content:counter(s);font-weight:700;color:var(--link);min-width:1.1em;text-align:right}
+ol li.done .x{opacity:.5}
+.x{flex:1}
+.tm{color:var(--mute);font-size:.86rem}
+.tabs button{font-size:.92rem;padding-left:2px;padding-right:2px}
+.mcs{display:flex;flex-wrap:wrap;gap:6px}.mc{font-size:.85rem;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:var(--card)}.mc.h{border-color:var(--have);color:var(--have)}.mc.b{background:var(--buy);border-color:var(--buy);color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px}summary{cursor:pointer;padding:14px 16px;font-weight:700}
+details[open] summary{border-bottom:1px solid var(--line)}
+details ul{border:0;border-radius:0}
+li.mr{display:flex;gap:14px;align-items:baseline;padding:10px 16px;border-bottom:1px solid var(--line)}
+li.mr:last-child{border:0}
+.st{flex:none;width:6.5em;font-weight:700;font-size:.9rem}
+.st.h{color:var(--have)}.st.b{color:var(--buy)}.st:not(.h):not(.b){color:var(--mute);font-weight:400}
+ol li{flex-wrap:wrap}ol.sub{flex:0 0 100%;margin:8px 0 0;padding:0 0 0 1.6rem;border:0;border-radius:0;background:none;list-style:decimal}ol.sub li{display:list-item;padding:4px 0;border:0;counter-increment:none}ol.sub li::before{content:none}
+details.dm{flex:0 0 100%;margin:10px 0 0}
+@media print{.tabs,.seg{display:none}section[hidden]{display:block}}
+</style>
+</head>
+<body>
+<header><h1>Verbouwing</h1></header>
+<div class="tabs"><div role="tablist">
+<button role="tab" data-t="materiaal">Materiaal</button>
+<button role="tab" data-t="lijst">Boodschappen <span class="badge" id="bd"></span></button>
+<button role="tab" data-t="planning">Planning</button>
+<button role="tab" data-t="plannen">Stappenplannen</button>
+</div></div>
+<main>
+<section id="materiaal" hidden><p class="sum">Geef per item aan of je het al <b>hebt</b> of nog moet <b>kopen</b>. Wat je moet kopen, komt automatisch op de boodschappenlijst.</p><div class="tot">Alles nog kopen (muur, reparaties en gereedschap): <b>€ 673,11</b>, of <b>€ 572,14</b> met 15% kortingsbon.</div><div id="mat"></div></section>
+<section id="lijst" hidden><div id="shop"></div></section>
+<section id="planning" hidden><div id="pl"></div></section>
+<section id="plannen" hidden><p class="sum">Kies een dag. Per stap vind je de uitleg stap voor stap en het materiaal dat je daarvoor nodig hebt.</p><div class="chips" id="chips"></div><div id="plan"></div></section>
+</main>
+<script>
+var H="https://www.hubo.be/nl";
+var G=["Muur bouwen","Reparaties","Vloer egaliseren","Gereedschap","Elders bestellen","Eigen gereedschap en overige benodigdheden"];
+// [groep, aantal, naam, opmerking, links ("label|url~..." / "" = geen), standaard h = heb ik, prijs totaal, ca.]
+var I=[
+[0,"50 st.","Cellenbetonblok 60x20x15 cm","incl. zaagverlies en 3 reserve, € 5,39 per stuk","/p/cellenbetonblok-60x20x15-cm/1104545/","",269.5],
+[0,"5 st.","Cellenbetonblok 60x20x7 cm","incl. 1 reserve, € 2,59 per stuk","/p/cellenbetonblok-60x20x7-cm/1104543/","",12.95],
+[0,"1 zak","Coeck blokkenlijm 25 kg","","/p/blokkenlijm-25kg/1057016/","",13.99],
+[0,"1 zak","Hubo metselspecie 5 kg","onderste waterpaslaag","/p/hubo-metselspecie-5kg/973081/","",3.69],
+[0,"1 pak","Mack spouwhaken 180x40x4 mm (20 st.)","verankering en koppeling 15/7 cm","/a/ijzerwaren/bevestigingsmateriaal/spouwhaken/","",23.89],
+[0,"1 doosje","Mack pluggen 6 mm en schroef 4x40 mm (20 st.)","muurankers vastzetten","/p/mack-pluggen-6mm-en-schroef-pe-4x40-mm-20-stuks/209281/","",6.49],
+[0,"1 rol","Aquaplan waterkeringsfolie (DPC) 20x3000 cm","vochtscherm onderaan","/p/aquaplan-waterkeringsfolie-20x3000-cm/62920/","",14.99],
+[0,"1 bus","Soudal PU-schuim 750 ml","bovenste voeg, vensterbank en kier","/p/soudal-pu-schuim-750ml/122318/","",7.79],
+[1,"1 emmer","Knauf Stuc-primer 5 kg","voorstrijken dagkant dakraam en tegelmuur","/p/knauf-stuc-primer-5kg/220289/","",42.89],
+[1,"1 zak","Knauf Goldband pleister 4 kg","dagkant, vensterbank, diepe putten","/p/knauf-goldband-pleister-4kg/174207/","",8.79],
+[1,"1 zak","Knauf Fix & Finish pleister 10 kg","spiegelglad afwerken van alle vier de reparaties","/p/knauf-fix-finish-pleister-10kg/220101/","",22.79],
+[1,"1 plaat","Knauf gipsplaat AK 12,5 mm (260x60 cm)","gat in gipsplaatwand en vensterbank","/p/knauf-gipsplaat-ak-12-5mm-260x60-cm/220091/","",10.99],
+[1,"1 rol","Knauf wapeningsband zelfklevend 20 m","naden bij het gat in de gipsplaatwand","/p/knauf-wapeningsband-voor-gipsplaten-20m/940970/","",8.79],
+[1,"2 st.","Hoekprofiel 2,5 m 33x33 mm staal","buitenhoeken dakraam, € 3,89 per stuk","/p/hoekprofiel-2-5m-33x33-mm-staal/10905/","",7.78],
+[1,"1 koker","Soudal schilderskit turbo 300 ml wit","dakraamkozijn, vloer/plint","/p/soudal-schilderskit-turbo-300ml-wit/176208/","",6.69],
+[1,"1 koker","Soudal Fix All High Tack 290 ml wit","achterhoutje bij het gat in de gipsplaatwand","/p/soudal-fix-all-high-tack-montagelijm-290ml-wit/2039/","",10.89],
+[2,"17 zakken","Egalisatie","","","h"],
+[2,"","Compaktuna Primer BL","puur gebruiken, niet verdunnen","","h"],
+[2,"1","Ontvetter voor de tegelvloer","voor goede hechting van Primer BL","Forever ammoniak 1 l|/p/forever-ammoniak-1l/15195/~Berdy Cerasol 1 l|/p/berdy-cerasol-reiniger-ontvetter-keramische-tegels-1l/932978/"],
+[2,"1","Ontluchtingsrol Diggers","50 cm aanbevolen voor 17 zakken, of 25 cm","50 cm|/p/diggers-ontluchtingsrol-50cm/1134688/~25 cm|/p/diggers-ontluchtingsrol-25cm/1134713/"],
+[2,"1","Telescoopsteel 100-200 cm aluminium","om rechtopstaand te rollen","/p/telescoopsteel-100-200-cm-aluminium/916188/"],
+[2,"2","Metserskuip","mixen en gieten afwisselen","Talen Tools 45 l|/p/talen-tools-metserskuip-45l/1062491/~Grotere kuipen (65 l)|/a/gereedschap/handgereedschap/metsgereedschappen/kuipen/"],
+[2,"1","Polet plakspaan 35x11,5 cm","egaline in hoeken en langs randen trekken","/p/polet-plakspaan-35x11-5-cm/911260/"],
+[2,"1","Pressol maatbeker 2 l","water per zak afmeten","/p/pressol-maatbeker-2l/46467/"],
+[2,"1 zak","Snelcement","gaten en kieren vooraf dichten","Knauf 5 kg|/p/knauf-snelcement-5kg-grijs/220035/~Weber Beamix 4 kg|/p/weber-beamix-snelcement-4kg/546183/"],
+[2,"1","Vachtroller voor primer","plus verfbakje en beugel","Muurverfrol 18 cm|/p/muurverfrol-18cm/1095788/~Sam verfroller 12 cm|/p/sam-verfroller-facade-dubbeldik-12cm/916136/"],
+[2,"1","Schaaflat 15x15 mm 270 cm grenen","afstopping deuropening","/p/schaaflat-15x15-mm-270cm-grenen/944713/"],
+[2,"1 koker","Bison acrylaatkit universeel 310 ml wit","deuropening","/p/bison-acrylaatkit-universeel-310ml-wit/316472/"],
+[2,"1","Sam plamuurmes 10 cm","vloer schoonsteken","/p/sam-plamuurmes-10cm/246485/"],
+[3,"1","Kreator KRT810001 gasbeton handzaag 65 cm","","/p/kreator-krt810001-gasbeton-zaag-65cm/520419/","",32.49],
+[3,"1","Mack plakspaan met vertanding 28x12 cm","voor de blokkenlijm","/a/gereedschap/handgereedschap/metsgereedschappen/overige-metsgereedschappen/","",15.59],
+[3,"1","Rubber hamer 500 g","","/p/rubber-hamer-500g/330188/","",12.29],
+[3,"1","Schuurplank / blokkenrasp","zaagsneden vlak schuren","/a/gereedschap/handgereedschap/metsgereedschappen/schuurborden-en-raspen/","",15,1],
+[3,"2","Talen Tools bouwemmer 12 liter zwart","1 voor mengen, 1 voor schoon water","/p/talen-tools-bouwemmer-12l-zwart/1062488/","",7.58],
+[3,"1","Verf- en mortelmixer voor boormachine","ook voor de egaline","Mack 10 cm|/p/mack-universele-verfmenger-10cm/330146/~Powerplus 1600 W (zwaarder)|/p/powerplus-powx0842-beton-en-verfmixer-1600w/1101685/~Overzicht|/a/gereedschap/schildersgereedschap/betonmixers-verfmixers/betonmixer-verfmixer-accessoires/","",10,1],
+[3,"1","Cosmos gladde RVS plakspaan 28x13 cm","Goldband en Fix & Finish","/p/cosmos-plakspaan-28x13-cm-rvs/323981/","",16,1],
+[3,"2","Plamuurmes 20 cm en smal plamuurmes 5 cm","€ 8,59 en ca. € 4,50","/p/plamuurmes-20cm-0-4mm-met-handvat/330167/","",13.09,1],
+[3,"1","Kreator blikschaar recht 25 cm","hoekprofielen knippen","/p/kreator-krth61901-blikschaar-recht-25cm-10/1126485/","",18.29],
+[3,"1","Kreator kitpistool 22,5 cm","","/p/kreator-krth40001-kitpistool-22-5cm/1127703/","",10,1],
+[3,"1","Sam blokborstel 150 mm","Stuc-primer","/p/sam-blokborstel-150mm/916108/","",8.79],
+[3,"1","Handveger of stoffer","","/p/handveger-29cm/951662/","",5,1],
+[3,"1 set","Schuurblok rubber plus schuurpapier K180 en K240","€ 6,59 plus ca. € 6,00","/p/schuurblok-rubber-128x70-mm/119574/","",12.59,1],
+[3,"1 rol","Afplaktape 50 m x 30 mm","ook voor kozijnen bij de vloer","/p/afplaktape-50m-x-30mm-crepe/926345/","",4.5,1],
+[3,"1 set","Stevig afbreekmes met reservemesjes","ook voor randisolatie","Cosmos 18 mm|/p/cosmos-breekmes-18mm-met-anti-slip-handvat/323924/~Overzicht|/a/gereedschap/handgereedschap/scharen-en-messen/afbreekmessen/","",7,1],
+[3,"1 set","3M stofmasker FFP2 en werkhandschoenen","","/p/3m-8822-stofmasker-ffp2-3-stuks/906444/","",12,1],
+[4,"1 paar","Spijkerzolen / prikschoenen","om door de natte egaline te lopen","Bouwkampioen Knauf|https://www.bouwkampioen.be/nl/knauf-spijkerzolen.html~Gamma Handson|https://www.gamma.be/nl/assortiment/handson-prikschoenen-voor-egalisatie-2-stuks/p/B388417~Brico Knauf|https://www.brico.be/nl/gereedschap-werkplaats/handgereedschap/vloer-parket-gereedschap/overige-accessoires-voor-plaatsen-parket-plinten/knauf-schoenzolen-met-spijkers-voor-egalisatie-spijkerhoogte-30mm-1-paar/10591515"],
+[4,"1 rol","Zelfklevende randisolatie, 25 m","","Bouwkampioen 8x150 mm|https://www.bouwkampioen.be/nl/randisolatie-d8-mm-x-h150-mm-x-l25-meter.html~Solyd Begetube 8x160 mm|https://www.solyd.be/nl/begetube-zelfklevende-pe-randisolatie-8-x-160-mm-rol-25-m.html"],
+[5,"","Boormachine of accuboormachine","mixer inklemmen en pluggaten boren","","h"],
+[5,"","Steenboor 6 mm","passend bij de pluggen","","h"],
+[5,"","Lange waterpas (100 of 120 cm) en korte (40 cm)","","","h"],
+[5,"","Rolmaat, winkelhaak en timmermanspotlood","","","h"],
+[5,"","Plantenspuit met water","bevochtigen voor PU-schuim en tijdens pleisteren","","h"],
+[5,"","Houten lat, 30 tot 40 cm","achter het gat in de gipsplaatwand","","h"],
+[5,"","Stofzuiger en extra stofzuigerzakken","","","h"],
+[5,"","Keukentrap of stabiele verhoging","","","h"],
+[5,"","Oude doeken of afdekzeil","tegelvloer beschermen","","h"],
+[5,"","Rol huishoudfolie","lat in deuropening inpakken",""],
+[5,"","Hubo-bestelwagen (gratis) of aanhanger","reserveren, circa 471 kg aan blokken",""]
+];
+var PL=["Planning","Planning","",[
+["Dag 1 ochtend: muur uitzetten en laag 1","ca. 2,5 uur","Zet de cellenbetonmuur uit op de vloer, leg de DPC-folie en plaats laag 1 in metselspecie."],
+["Dag 1 tijdens de droogtijd van de specie","ca. 2,5 uur","Steek de lijmresten van de tegelmuur weg, borstel de dagkant van het dakraam schoon, snijd het gat in de gipsplaat strak uit en lijm het achterhoutje vast met High Tack in de gipsplaatwand. Smeer nu in één keer alle Stuc-primer op de dagkant van het dakraam en de tegelmuur. Die moet 3 tot 6 uur drogen."],
+["Dag 1 namiddag: rest van de muur","ca. 3 uur","Lijm de rest van de cellenbetonmuur op, inclusief de 7 cm blokken vanaf laag 4 en de schuine daklijn. Lijm tussendoor het gipsplaatje op het achterhoutje in de gipsplaatwand."],
+["Dag 2 ochtend: PU-schuim in één ronde","ca. 1,5 uur","Spuit al het PU-schuim in één keer: de bovenste voeg van de cellenbetonmuur, het losse voorstuk van de vensterbank en de open kier linksonder bij de vensterbank. Plak ondertussen de zelfklevende wapeningsband over de naden van het ingezette gipsplaatje."],
+["Dag 2 na 2 uur drogen: schuim afsnijden en Goldband","ca. 3 uur","Snijd al het PU-schuim vlak af, ook de DPC-folie onderaan de muur. Maak één grote batch Goldband aan en verwerk die achter elkaar voor de hoekprofielen en dagkant, de vensterbank en alle diepe putten in de tegelmuur. Laat dit een nacht goed doordrogen."],
+["Dag 3 ochtend: Fix & Finish voor alle vier","ca. 2,5 tot 3 uur","Controleer of alle Goldband hard en droog is. Maak Fix & Finish aan en werk alle vier de reparaties (dagkant, vensterbank, tegelmuur en gipsplaatwand) aan één stuk door spiegelglad af. Tip: maak per keer een halve emmer aan, zodat het gips niet opstijft terwijl je de grote tegelmuur doet."],
+["Dag 3 namiddag of volgende ochtend: schuren en kitten","ca. 1,5 uur","Schuur alle vier de plekken in één stofsessie glad met korrel 240 (stofmasker op) en maak alles stofvrij. Kit daarna alle randen en aansluitingen in één ronde af met schilderskit: het dakraamkozijn, de vensterbank en de nieuwe plint onderaan de gipsplaatwand."],
+["Dag 4: vloer voorbereiden","","Werk de vloer pas af als al het stof- en pleisterwerk klaar is. Steek gipsklodders, lijmresten en verfspatten van de tegels weg, stofzuig minutieus en ontvet de tegels met ammoniak of tegelreiniger. Laat de vloer volledig drogen. Vul scheuren, gaten en openingen rond leidingen met snelcement. Plak de randisolatie langs alle muren en kozijnen en zet de ingepakte schaaflat onder het midden van de gesloten deur, met acrylaatkit achter eventuele kiertjes."],
+["Dag 4: Compaktuna Primer BL","ca. 1 uur drogen","Rol de primer puur (niet verdunnen) dun en gelijkmatig over de droge tegels tot tegen de randisolatie, zonder plassen. Wacht tot de kleur van lichtblauw naar transparant is omgeslagen. Breng je dit een dag vooraf aan, sluit de kamer dan goed af tegen stof."],
+["Dag 4: 17 zakken egaline gieten","beloopbaar na 3 tot 6 uur","Werk met twee personen: één mixt en voert aan, de ander giet, verdeelt en ontlucht. Water eerst in de kuip (maatbeker), dan het poeder, 2 tot 3 minuten mixen. Begin in de verste hoek en werk achteruit naar de deur. Rol elke baan met spijkerschoenen en prikroller na, binnen 10 tot 15 minuten per kuip."],
+["Dag 5: afwerken en drogen","na 24 uur","Haal de lat uit de deuropening zodra de egaline beloopbaar is. Snijd na 24 uur de randisolatie vlak af met het breekmes. Ventileer licht en houd de ruimte op kamertemperatuur tot de vloer droog genoeg is voor je laminaat."]]];
+var D=[
+["Dag 1","Muur opbouwen en reparaties voorbereiden","Ca. 8 uur actief werk (2,5 + 2,5 + 3 uur)",[0,1,2],["Hubo-bestelwagen","Aquaplan","Hubo metselspecie","Coeck","Cellenbetonblok 60x20x15","Cellenbetonblok 60x20x7","Mack spouwhaken","Mack pluggen","Knauf Stuc-primer","Soudal Fix All","Knauf gipsplaat","Kreator KRT810001","Mack plakspaan","Rubber hamer","Schuurplank","Plamuurmes 20","Talen Tools bouwemmer","Verf- en mortelmixer","Sam blokborstel","Handveger","Afplaktape","Stevig afbreekmes","3M stofmasker","Boormachine","Steenboor","Lange waterpas","Rolmaat","Houten lat","Stofzuiger","Keukentrap","Oude doeken"]],
+["Dag 2","PU-schuim en Goldband","Ca. 4,5 uur actief werk (1,5 + 3 uur), daarna een nacht doordrogen",[3,4],["Soudal PU-schuim","Knauf Goldband","Knauf wapeningsband","Hoekprofiel","Kreator blikschaar","Cosmos gladde RVS","Plamuurmes 20","Talen Tools bouwemmer","Verf- en mortelmixer","Stevig afbreekmes","Afplaktape","Plantenspuit","Boormachine","Lange waterpas","3M stofmasker","Handveger","Stofzuiger","Keukentrap","Oude doeken"]],
+["Dag 3","Fix & Finish, schuren en kitten","Ca. 4 tot 4,5 uur actief werk (2,5 tot 3 + 1,5 uur)",[5,6],["Knauf Fix","Cosmos gladde RVS","Plamuurmes 20","Schuurblok","Soudal schilderskit","Kreator kitpistool","Talen Tools bouwemmer","Verf- en mortelmixer","Boormachine","Afplaktape","3M stofmasker","Handveger","Stofzuiger","Keukentrap","Oude doeken"]],
+["Dag 4","Vloer voorbereiden, primer en egaline","Geen uren geschat. Primer ongeveer 1 uur drogen, egaline beloopbaar na 3 tot 6 uur",[7,8,9],["Egalisatie","Compaktuna Primer","Ontvetter","Ontluchtingsrol","Telescoopsteel","Metserskuip","Polet plakspaan","Pressol maatbeker","Snelcement","Vachtroller","Schaaflat","Bison acrylaatkit","Sam plamuurmes","Zelfklevende randisolatie","Spijkerzolen","Rol huishoudfolie","Kreator kitpistool","Verf- en mortelmixer","Talen Tools bouwemmer","Boormachine","Afplaktape","Stevig afbreekmes","Handveger","Stofzuiger","Oude doeken"]],
+["Dag 5","Vloer afwerken","Na 24 uur uitharden",[10],["Stevig afbreekmes","Stofzuiger"]]
+];
+var DET=[
+["Doe een stofmasker en werkhandschoenen aan. Haal de vloer leeg en stofzuig of veeg hem helemaal schoon. Vuil onder de muur is later een zwakke plek.",
+"Zet met de rolmaat vanaf de rechtermuur 263 cm af en maak een streepje op de vloer.",
+"Teken met potlood en winkelhaak twee rechte lijnen, 15 cm uit elkaar, over de eerste 229 cm (gezien vanaf rechts). Dit wordt het dikke stuk van 15 cm.",
+"Teken de laatste 34 cm links met twee lijnen die 7 cm uit elkaar liggen. Dit dunne stuk ligt vlak aan de badkamerzijde, de verspringing komt aan de WC-zijde.",
+"Let op de uitsparing linksonder van 19 x 60 cm: in de eerste 3 lagen bouw je maar 244 cm breed. Pas vanaf laag 4 (60 cm hoogte) bouw je door tot 263 cm.",
+"Controleer met de lange waterpas dat de lijnen recht lopen en met de winkelhaak dat de hoeken haaks zijn.",
+"Rol de DPC-folie uit over de muurlijn. Laat aan beide kanten enkele centimeters uitsteken.",
+"Mix de metselspecie met water in een bouwemmer, met de mixer op de boormachine, volgens de verpakking. Het moet een egale pasta zijn zonder klonten.",
+"Smeer op de folie een laag specie van 1,5 tot 2 cm dik.",
+"Zet de eerste blokken van 15 cm in de specie. Klop ze met de rubberen hamer aan tot ze waterpas liggen, in de lengte én in de breedte. Controleer elk blok met de waterpas. Deze laag is de belangrijkste: wat hier scheef is, blijft scheef.",
+"Laat deze laag 2 tot 3 uur uitharden voordat je verder bouwt."],
+["Tegelmuur: steek met het brede plamuurmes de uitstekende kamstrepen van de oude tegellijm en losse randjes weg. Houd het mes laag tegen de muur en duw het weg van je af. Borstel daarna de muur stofvrij.",
+"Dagkant van het dakraam: borstel alle losse gruisresten weg met de handveger en zuig het stof op.",
+"Gat in de gipsplaatwand: teken met de winkelhaak een nette rechthoek rond het gat. Controleer eerst of er geen kabels of leidingen achter zitten. Snijd de rechthoek met het afbreekmes uit en haal het stuk weg.",
+"Achterhoutje: zaag een houten latje dat 10 cm langer is dan het gat breed is. Doe een dot Soudal Fix All High Tack aan beide uiteinden. Steek het latje schuin door het gat naar binnen, draai het recht en trek het strak tegen de achterkant van de gipsplaat. Houd het vast tot de lijm houdt.",
+"Plak het witte dakraamkozijn af met schilderstape.",
+"Stuc-primer: roer of schud de primer goed. Smeer met de blokborstel de ruwe dagkant van het dakraam en de hele tegelmuur in.",
+"Laat de primer 3 tot 6 uur drogen. Doe ondertussen de volgende stap."],
+["Maak blokkenlijm aan met de mixer volgens de verpakking, tot hij klontvrij is. Maak niet meer aan dan je binnen de verwerkingstijd op de verpakking kunt gebruiken.",
+"Laag 2: zaag het eerste blok rechts doormidden op 30 cm. Zo liggen de voegen niet boven elkaar (halfsteensverband).",
+"Smeer met de getande plakspaan 2 tot 3 mm lijm op de bovenkant van de onderliggende blokken en op de zijkant van het blok dat je plaatst. Plaats het blok, druk aan en klop het waterpas met de rubberen hamer. Controleer elke laag met de waterpas.",
+"Spouwhaak op de bestaande rechtermuur: boor elke 2 lagen met de 6 mm steenboor een gat, steek een plug erin, schroef de spouwhaak vast en buig hem in de lijmvoeg.",
+"Vanaf laag 4 (60 cm hoogte) plaats je links de blokken van 7 cm dik. Leg elke 2 lagen een spouwhaak plat in de horizontale lijmvoeg, over de overgang van het 15 cm blok naar het 7 cm blok.",
+"Schuine daklijn: meet elk blok bij het schuine dak apart op en teken de schuinte erop. Zaag met de gasbetonzaag en schuur de snede licht glad. Houd bovenaan 1,5 tot 2 cm speling tot het dak of plafond.",
+"Gat in de gipsplaatwand: snijd een passend stukje gipsplaat uit. Doe High Tack op het achterhoutje en druk het stukje er vlak tegenaan."],
+["Doe werkhandschoenen aan, PU-schuim is moeilijk van je huid te krijgen. Schud de bus goed.",
+"Nevel de holte achter het losse voorstuk van de vensterbank en de kier linksonder licht vochtig met de plantenspuit.",
+"Vensterbank: spuit de holte voor 60% vol. Het schuim zet uit. Duw het losse voorstuk direct terug en ondersteun het tot het schuim hard is (bijvoorbeeld met een stapel boeken of tape). Is het voorstuk te erg gebroken, vervang het dan door een passend stuk gipsplaat.",
+"Kier linksonder: spuit ook die voor 60% vol.",
+"Bovenste voeg van de cellenbetonmuur (1,5 tot 2 cm): vul die helemaal op met elastisch PU-schuim.",
+"Gat in de gipsplaatwand: plak de zelfklevende wapeningsband over alle vier de naden van het ingezette stukje.",
+"Laat het schuim 2 tot 3 uur uitharden en ga dan verder met de volgende stap."],
+["Snijd met het afbreekmes het uitgeharde PU-schuim bij de vensterbank en de kier 5 mm dieper weg dan het muuroppervlak.",
+"Snijd het schuim in de bovenste voeg vlak weg en snijd ook de uitstekende DPC-folie onderaan de muur af.",
+"Knip met de blikschaar de stalen hoekprofielen op maat voor de buitenhoeken rond het dakraam.",
+"Maak één grote batch Goldband aan: gips en water in een schone bouwemmer volgens de verpakking, mixen tot het klontvrij is. Het blijft maar ongeveer 45 tot 60 minuten verwerkbaar, werk dus achter elkaar door in de volgorde hieronder.",
+"Dakraam: druk de hoekprofielen in dotten Goldband en richt ze met de waterpas kaarsrecht uit. Vul daarna de binnenkant van de dagkant op en trek het met de plakspaan strak tussen het raamkozijn en de neus van het hoekprofiel.",
+"Vensterbank: strijk de naden en het vlak glad met Goldband.",
+"Tegelmuur: druk alle diepe putten en gaten stevig dicht met het plamuurmes en trek het gips gelijk met de wand.",
+"Spoel emmer, mixer en plakspaan meteen schoon, voordat het gips hard wordt. Laat alles een nacht doordrogen."],
+["Controleer of alle Goldband hard en droog aanvoelt, zonder vochtige of koude plekken.",
+"Maak een halve emmer Fix & Finish aan volgens de verpakking, klontvrij gemengd. Een halve emmer per keer, zodat het niet opstijft voordat je klaar bent.",
+"Dakraam: zet een dunne laag over de dagkant en de overgang naar de muur.",
+"Vensterbank: smeer de naden en het vlak dun af.",
+"Tegelmuur: breng een dunne, egale laag van 1 tot 2 mm aan over het hele beschadigde oppervlak, zodat ook de lijmrillen verdwijnen. Maak een nieuwe halve emmer aan als de vorige bijna op is.",
+"Gat in de gipsplaatwand: smeer de onderste strook vlak over de wapeningsband en de gipsplaat.",
+"Spoel je gereedschap tussendoor en na afloop schoon."],
+["Doe een stofmasker op. Schuur het dakraam glad met korrel 180 en daarna 240, met het schuurblok.",
+"Schuur de vensterbank, de tegelmuur en het ingezette stuk gipsplaat glad met korrel 240.",
+"Stofzuig en veeg alles stofvrij.",
+"Haal de schilderstape van het dakraamkozijn.",
+"Knip de punt van de kitkoker schuin af, zet de koker in het kitpistool en kit de naad tussen het stucwerk en het witte raamkozijn af met Soudal schilderskit.",
+"Kit ook de naad langs de vensterbank, het kozijn en de tegelvloer af.",
+"Plaats onderaan de gipsplaatwand een plint en kit de aansluiting af."],
+["Doe een stofmasker en handschoenen aan. Steek gipsklodders, lijmresten en verfspatten van de tegels weg met het plamuurmes.",
+"Stofzuig de hele vloer en alle randen heel grondig.",
+"Ontvet de tegels met water en ammoniak (of de tegelreiniger) volgens de verpakking. Zet een raam open, ammoniak ruikt sterk, en meng het nooit met andere schoonmaakmiddelen. Laat de vloer daarna volledig opdrogen.",
+"Vul scheuren, diepe gaten en openingen rond leidingen met snelcement, aangemaakt volgens de verpakking. Laat het drogen volgens de verpakking.",
+"Plak de zelfklevende randisolatie langs alle muren en rond de onderkant van de deurkozijnen. Laat geen gaten, anders loopt de egaline erdoor.",
+"Wikkel de schaaflat strak in huishoudfolie, zodat de egaline er niet aan blijft plakken.",
+"Klem de lat precies onder het midden van de gesloten deur. Kit eventuele kiertjes aan de achterkant dicht met acrylaatkit."],
+["Controleer of de vloer droog en stofvrij is.",
+"Schud de bus Compaktuna Primer BL goed. Gebruik hem puur, verdun hem niet.",
+"Giet wat primer in het verfbakje en rol hem dun en gelijkmatig over de tegels, tot tegen de randisolatie. Geen plassen laten staan. Begin in de verste hoek en werk naar de deur toe, zodat je niet door de natte primer loopt.",
+"Wacht ongeveer 1 uur, tot de kleur van lichtblauw naar transparant is omgeslagen en de laag droog aanvoelt.",
+"Breng je de primer een dag vooraf aan, sluit de kamer dan goed af zodat er geen stof op neerdwarrelt."],
+["Zorg dat je met twee personen bent. Sluit alle ramen en deuren tegen tocht. Leg klaar: twee kuipen, maatbeker, koud water, mixer, plakspaan, prikroller met steel, spijkerschoenen en een emmer schoon water om tussendoor af te spoelen.",
+"Meet met de maatbeker de voorgeschreven hoeveelheid koud water af en giet het in de kuip.",
+"Giet het poeder in het water. Mix 2 tot 3 minuten tot het klontvrij is, laat 1 minuut rusten en mix nog even kort.",
+"Begin in de verste hoek van de kamer en werk achteruit richting de deuropening. Giet de kuip leeg en trek de egaline met de plakspaan in de hoeken en langs de randen.",
+"Trek de spijkerschoenen aan en rol elke baan direct na met de prikroller om luchtbellen te verwijderen. Doe dat binnen 10 tot 15 minuten per kuip, voordat de egaline begint op te stijven.",
+"De tweede persoon mixt ondertussen de volgende kuip. Wissel de twee kuipen af.",
+"Spoel garde en kuipen tussendoor snel af, zodat opgedroogde brokken je volgende mix niet verpesten."],
+["Haal de lat uit de deuropening zodra de egaline beloopbaar is (vaak na 3 tot 6 uur). Doe dat voorzichtig, zodat de rand niet afbrokkelt.",
+"Laat de egaline 24 uur uitharden.",
+"Snijd met het breekmes de uitstekende randisolatie langs de muren vlak met de bovenkant van de egaline af.",
+"Ventileer de ruimte licht en houd hem op kamertemperatuur tot de vloer droog genoeg is voor je laminaat."]
+];
+var MS=[
+["Aquaplan","Hubo metselspecie","Cellenbetonblok 60x20x15","Talen Tools bouwemmer","Verf- en mortelmixer","Boormachine","Rubber hamer","Lange waterpas","Rolmaat","3M stofmasker","Stofzuiger","Handveger"],
+["Plamuurmes 20","Handveger","Stofzuiger","3M stofmasker","Stevig afbreekmes","Houten lat","Rolmaat","Soudal Fix All","Afplaktape","Knauf Stuc-primer","Sam blokborstel"],
+["Coeck","Cellenbetonblok 60x20x15","Cellenbetonblok 60x20x7","Mack spouwhaken","Mack pluggen","Boormachine","Steenboor","Verf- en mortelmixer","Talen Tools bouwemmer","Mack plakspaan","Rubber hamer","Lange waterpas","Kreator KRT810001","Schuurplank","Knauf gipsplaat","Soudal Fix All","Stevig afbreekmes","Keukentrap","3M stofmasker"],
+["Soudal PU-schuim","Plantenspuit","Knauf wapeningsband","Keukentrap","3M stofmasker"],
+["Stevig afbreekmes","Kreator blikschaar","Hoekprofiel","Knauf Goldband","Talen Tools bouwemmer","Verf- en mortelmixer","Boormachine","Cosmos gladde RVS","Plamuurmes 20","Lange waterpas","Keukentrap","3M stofmasker","Oude doeken"],
+["Knauf Fix","Talen Tools bouwemmer","Verf- en mortelmixer","Boormachine","Cosmos gladde RVS","Plamuurmes 20","Keukentrap","Oude doeken","3M stofmasker"],
+["Schuurblok","Soudal schilderskit","Kreator kitpistool","Afplaktape","Stofzuiger","Handveger","3M stofmasker","Keukentrap"],
+["3M stofmasker","Sam plamuurmes","Stofzuiger","Handveger","Ontvetter","Snelcement","Zelfklevende randisolatie","Schaaflat","Rol huishoudfolie","Bison acrylaatkit","Kreator kitpistool","Talen Tools bouwemmer","Oude doeken"],
+["Compaktuna Primer","Vachtroller","Stofzuiger"],
+["Egalisatie","Metserskuip","Pressol maatbeker","Verf- en mortelmixer","Boormachine","Polet plakspaan","Ontluchtingsrol","Telescoopsteel","Spijkerzolen","Talen Tools bouwemmer"],
+["Stevig afbreekmes"]
+];
+function fi(n){for(var i=0;i<I.length;i++)if(I[i][2].indexOf(n)===0)return i;return -1}
+var S={},cur=0,tab="materiaal",K="verbouwing3";
+try{S=JSON.parse(localStorage.getItem(K)||"null")||{}}catch(e){}
+S.m=S.m||{};S.b=S.b||{};S.s=S.s||{};S.l=S.l||{};
+for(var q=0;q<7;q++){if(S.s["6-"+q]&&S.l[q]===undefined)S.l[q]=true}
+I.forEach(function(x,i){if(x[5]&&S.m[i]===undefined)S.m[i]="h"});
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function eur(v){return"€ "+v.toFixed(2).replace(".",",")}
+function links(x){
+ var l=x[4];if(!l)return"";
+ return'<span class="ln">'+l.split("~").map(function(p){
+  var a=p.split("|"),u=a.length>1?a[1]:a[0],lb=a.length>1?a[0]:"Bekijk bij Hubo";
+  if(u.charAt(0)==="/")u=H+u;
+  return'<a target="_blank" rel="noopener" href="'+u+'">'+esc(lb)+'</a>'}).join("")+'</span>'}
+function pr(x){return x[6]?'<span class="pr">'+(x[7]?"ca. ":"")+eur(x[6])+'</span>':''}
+function info(x){return(x[1]?'<span class="q">'+esc(x[1])+'</span> ':'')+esc(x[2])+pr(x)+(x[3]?'<span class="n">'+esc(x[3])+'</span>':'')+links(x)}
+function render(){
+ var h="";
+ G.forEach(function(g,gi){
+  var r="";
+  I.forEach(function(x,i){if(x[0]!==gi)return;var s=S.m[i];
+   r+='<li class="it '+(s||"")+'"><div class="t">'+info(x)+'</div><div class="seg"><button class="h" data-m="'+i+'" data-v="h" aria-pressed="'+(s==="h")+'">Heb ik</button><button class="b" data-m="'+i+'" data-v="b" aria-pressed="'+(s==="b")+'">Kopen</button></div></li>'});
+  h+='<h2>'+g+'</h2><ul>'+r+'</ul>'});
+ document.getElementById("mat").innerHTML=h;
+ var n=0,d=0,sh="",tot=0,open=0,np=0;
+ G.forEach(function(g,gi){
+  var r="";
+  I.forEach(function(x,i){if(x[0]!==gi||S.m[i]!=="b")return;n++;var c=!!S.b[i];if(c)d++;
+   if(x[6]){tot+=x[6];if(!c)open+=x[6]}else np++;
+   r+='<li class="it'+(c?' done':'')+'"><input type="checkbox" id="c'+i+'" data-b="'+i+'"'+(c?' checked':'')+'><label class="t" for="c'+i+'">'+esc((x[1]?x[1]+" ":"")+x[2])+pr(x)+(x[3]?'<span class="n">'+esc(x[3])+'</span>':'')+'</label>'+links(x).replace('class="ln"','class="ln" style="flex-basis:100%;padding-left:34px"')+'</li>'});
+  if(r)sh+='<h2>'+g+'</h2><ul>'+r+'</ul>'});
+ var t=n?'<p class="sum">'+d+' van '+n+' gekocht</p><div class="tot">Nog te kopen: <b>'+eur(open)+'</b><br>Met 15% kortingsbon: <b>'+eur(open*0.85)+'</b><br><span class="n">Totaal van alles op deze lijst: '+eur(tot)+'. Prijzen met “ca.” zijn schattingen'+(np?', en '+np+' item(s) hebben geen prijs en tellen niet mee':'')+'.</span></div>'+sh:'<div class="empty" style="margin-top:16px">Nog niets om te kopen. Kies bij Materiaal “Kopen” voor wat je nog nodig hebt.</div>';
+ document.getElementById("shop").innerHTML=t;
+ document.getElementById("bd").textContent=n-d;document.getElementById("bd").hidden=!(n-d);
+ var cs="";D.forEach(function(dd,i){var k=0;dd[3].forEach(function(j){if(S.l[j])k++});
+  cs+='<button class="chip" data-p="'+i+'" aria-pressed="'+(i===cur)+'">'+dd[0]+'<small>'+k+'/'+dd[3].length+'</small></button>'});
+ document.getElementById("chips").innerHTML=cs;
+ var dd=D[cur],stt="";
+ dd[3].forEach(function(j){var q=PL[3][j],cj=!!S.l[j];
+  var t=q[0].replace(/^Dag \d:? ?/,"");t=t.charAt(0).toUpperCase()+t.slice(1);
+  var rows=[],nb=0,ch="";
+  MS[j].forEach(function(n){var i2=fi(n);if(i2<0)return;var m=S.m[i2]||"";if(m==="b")nb++;rows.push([m==="b"?0:m===""?1:2,i2,m])});
+  rows.sort(function(x,y){return x[0]-y[0]});
+  rows.forEach(function(r){var x=I[r[1]],m=r[2];ch+='<li class="mr"><span class="st '+m+'">'+(m==="h"?"Heb ik":m==="b"?"Kopen":"Nog kiezen")+'</span><span>'+esc(x[2])+(x[3]?'<span class="n">'+esc(x[3])+'</span>':'')+'</span></li>'});
+  stt+='<li class="'+(cj?'done':'')+'"><input type="checkbox" id="l'+j+'" data-l="'+j+'"'+(cj?' checked':'')+'><label class="x" for="l'+j+'"><b>'+t+'.</b>'+(q[1]?' <span class="tm">('+q[1]+')</span>':'')+'</label><ol class="sub"><li>'+DET[j].join('</li><li>')+'</li></ol><details class="dm"><summary>Materiaal voor deze stap ('+rows.length+(nb?', '+nb+' te kopen':'')+')</summary><ul>'+ch+'</ul></details></li>'});
+ document.getElementById("plan").innerHTML='<h2 style="margin-top:0">'+dd[0]+': '+dd[1]+'</h2><p class="meta">'+dd[2]+'</p><ol>'+stt+'</ol>';
+ var lk=0,pls="";
+ D.forEach(function(d){var dn=0,st="",ch="";
+  d[3].forEach(function(j){var q=PL[3][j],c=!!S.l[j];if(c){dn++;lk++}
+   var t=q[0].replace(/^Dag \d:? ?/,"");t=t.charAt(0).toUpperCase()+t.slice(1);
+   st+='<li class="'+(c?'done':'')+'"><input type="checkbox" id="l'+j+'" data-l="'+j+'"'+(c?' checked':'')+'><label class="x" for="l'+j+'"><b>'+t+'.</b>'+(q[1]?' <span class="tm">('+q[1]+')</span>':'')+' '+q[2]+'</label></li>'});
+  var rows=[],nb=0;d[4].forEach(function(n){var i=fi(n);if(i<0)return;var m=S.m[i]||"";if(m==="b")nb++;rows.push([m==="b"?0:m===""?1:2,i,m])});
+  rows.sort(function(a,b){return a[0]-b[0]});
+  rows.forEach(function(r){var x=I[r[1]],m=r[2];ch+='<li class="mr"><span class="st '+m+'">'+(m==="h"?"Heb ik":m==="b"?"Kopen":"Nog kiezen")+'</span><span>'+esc(x[2])+(x[3]?'<span class="n">'+esc(x[3])+'</span>':'')+'</span></li>'});
+  pls+='<h2>'+d[0]+': '+d[1]+'</h2><p class="meta">'+d[2]+'. Afgevinkt: '+dn+' van '+d[3].length+'.</p><ol>'+st+'</ol><details style="margin-top:14px"><summary>Materiaal en gereedschap voor deze dag ('+rows.length+(nb?', '+nb+' te kopen':'')+')</summary><ul>'+ch+'</ul></details>'});
+ document.getElementById("pl").innerHTML='<p class="sum" style="margin-top:14px">'+lk+' van '+PL[3].length+' stappen afgevinkt. Open per dag de lijst met materiaal en gereedschap. Daar zie je of je iets al hebt, nog moet kopen of nog niet hebt aangegeven. Aantallen vind je onder Materiaal.</p>'+pls;
+ ["materiaal","lijst","planning","plannen"].forEach(function(x){document.getElementById(x).hidden=x!==tab});
+ document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===tab)})}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.t){location.hash=b.dataset.t;return}
+ if(b.dataset.m!==undefined){var i=b.dataset.m;if(S.m[i]===b.dataset.v)delete S.m[i];else S.m[i]=b.dataset.v;save();render()}
+ if(b.dataset.md){S.md=b.dataset.md;save();render();return}
+ if(b.dataset.p!==undefined){cur=+b.dataset.p;render()}});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.dataset.b!==undefined){S.b[t.dataset.b]=t.checked;save();render()}
+ if(t.dataset.l!==undefined){S.l[t.dataset.l]=t.checked;save();render()}
+ if(t.dataset.s!==undefined){S.s[t.dataset.s]=t.checked;save();render()}});
+function route(){var h=location.hash.slice(1);tab=["materiaal","lijst","planning","plannen"].indexOf(h)>-1?h:"materiaal";render();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
